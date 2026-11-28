@@ -135,6 +135,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .back { display: inline-block; margin: 24px 0 18px; color: var(--muted); text-decoration: none; font-weight: 600 }
 .back:hover { color: var(--star) }
 @media (max-width: 760px) { .prods { grid-template-columns: 1fr } .tabs .logo { display: none } }
+
+/* Cập nhật trong phiên bản hiện tại */
+.updates { --bg: var(--hoa); --deep: var(--hoa-deep); margin-top: 22px; border-radius: 24px; padding: 24px 26px 26px;
+  background: color-mix(in srgb, var(--night-2) 80%, transparent); border: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); display: grid; gap: 14px }
+.updates.farm { --bg: var(--farm); --deep: var(--farm-deep) } .updates.rhm { --bg: var(--rhm); --deep: var(--rhm-deep) }
+.updates h3 { margin: 0; font-family: var(--display); font-size: 24px; line-height: 1.1; color: var(--bg) }
+.updates .ver { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted) }
+.updates .ver b { font-weight: 500; color: var(--ink); background: var(--bg); padding: 3px 10px; border-radius: 999px; letter-spacing: .04em }
+.updates ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 70ch }
+.updates li { display: grid; grid-template-columns: 1.7em 1fr; gap: 4px; color: var(--star); font-size: 15.5px }
+.updates details { border-top: 1px solid color-mix(in srgb, var(--star) 14%, transparent); padding-top: 12px }
+.updates summary { cursor: pointer; font-weight: 600; color: var(--bg); font-size: 15px }
+.updates details .ver { margin: 14px 0 8px }
 @media (max-width: 760px) {
   .game { grid-template-columns: 1fr }
   .game:nth-child(even) .shots { order: 0 }
@@ -217,6 +230,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div>
       </div>
     </article>
+    <section class="updates" aria-label="Cập nhật phiên bản hiện tại">
+      <h3>Có gì trong phiên bản hiện tại</h3>
+      <div class="ver"><b>BẢN 0.27.3</b>phát hành 17/11/2026 · thuộc đợt cập nhật lớn “Lễ Hội Đảo Mây”</div>
+      <ul><li><span>🎨</span>Biểu tượng mới: cô chủ tiệm đội mũ rơm cầm hoa trước Tiệm Hoa Giấc Mơ</li><li><span>🌸</span>Màn hình chờ lúc mở app đổi theo icon mới</li></ul>
+      <details><summary>Xem cả đợt 0.27 (0.27.0 → 0.27.2)</summary>
+        <div class="ver"><b>0.27.2</b>17/11/2026</div>
+        <ul><li><span>👩‍💼</span>Nhân viên bán hàng ra quầy phục vụ ngay khi có khách, không đứng yên nữa</li><li><span>💐</span>Nhân viên mọi tay nghề đều gói được bó hoa</li><li><span>💬</span>Nhân viên có bong bóng báo đang bán, kho hết hoa, hay khách quen muốn gặp chủ tiệm</li><li><span>🛍️</span>Khách được báo trước mà kho đã đổi thì phần lớn đổi ý theo hoa đang có</li></ul>
+        <div class="ver"><b>0.27.1</b>15/11/2026</div>
+        <ul><li><span>🎵</span>Nhạc nền riêng cho Làng Hoa, Cồn Lặng, Đảo Ngàn Hương</li><li><span>🌙</span>Đảo chính có nhạc đêm từ 19:00 tới 5:00, chuyển nhạc êm khi kéo bản đồ sang vùng khác</li></ul>
+        <div class="ver"><b>0.27.0</b>12/11/2026 · Lễ Hội Đảo Mây</div>
+        <ul><li><span>🎡</span>Khu Vui Chơi: đu quay Mây, ngựa gỗ xoay, tàu lượn Ong Vàng, nhà gương, kèm truyện ngắn “Người dựng đu quay”</li><li><span>🎯</span>5 quầy trò chơi đổi Xu Vui lấy quà: ném vòng, bắn bóng nước, câu vịt, đập chuột chũi, cắm hoa nhanh</li><li><span>🍡</span>Quầy ăn vặt làm từ hoa; tối Thứ Bảy là Lễ hội, khách đông gấp đôi</li><li><span>🎀</span>Tủ đồ 50 món: tóc, mũ, áo dài, yếm, hoodie, giày, túi, kính</li><li><span>🐾</span>10 loài thú cưng ấp từ trứng, đi theo bạn, biết đào hạt, đuổi sâu, mang thư</li><li><span>📖</span>Sổ thưởng mùa miễn phí 30 bậc và điểm danh mỗi ngày</li></ul>
+      </details>
+    </section>
   </section>
 
   <section class="view game-view" id="v-nong-trai" hidden>
@@ -240,6 +266,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <p class="note">Chơi ngang màn hình. Cài lên màn hình chính để chơi không cần mạng.</p>
       </div>
     </article>
+    <section class="updates farm" aria-label="Cập nhật phiên bản hiện tại">
+      <h3>Có gì trong phiên bản hiện tại</h3>
+      <div class="ver"><b>BẢN ĐẦU TIÊN</b>phát hành 26/11/2026</div>
+      <ul><li><span>📱</span>Chạy mượt hơn trên điện thoại: tự chọn đồ hoạ Nhẹ/Đẹp theo máy, cài lên màn hình chính, chơi offline</li><li><span>🥤</span>Quầy nước, đơn đặt trước, đầu bếp tự nấu, sửa quán từ lá lên gỗ rồi gạch, 2 bàn ngoài sân</li><li><span>🐖</span>Lô ruộng thứ 2, cây mới đậu, bí, ớt, mía; vườn xoài, chuối; nuôi vịt, heo, bò sữa</li><li><span>🏘️</span>Đảo rộng hơn với làng ven sông: tạp hoá ông Bảy, cô Ba lái đò, thằng Tí</li><li><span>📜</span>Cốt truyện “Quán của bà Út” 10 chương, 3 nhiệm vụ mỗi ngày, Tết và Trung thu, chợ phiên</li><li><span>👕</span>Đặt tên quán, chọn trang phục, chó mèo theo chân, tự đặt đồ trang trí vườn</li></ul>
+    </section>
   </section>
 
   <section class="view game-view" id="v-on-luyen" hidden>
@@ -265,6 +296,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <p class="note">Bản web dùng được cho iPhone và máy tính, mở một lần là dùng offline.</p>
       </div>
     </article>
+    <section class="updates rhm" aria-label="Cập nhật phiên bản hiện tại">
+      <h3>Có gì trong phiên bản hiện tại</h3>
+      <div class="ver"><b>BẢN 2.7.0</b>phát hành 27/11/2026</div>
+      <ul><li><span>🩺</span>Môn mới Da Liễu, 11 bài: cấu trúc da, sang thương cơ bản, vảy nến, viêm da cơ địa, đỏ da toàn thân, mụn trứng cá, vi nấm cạn, ghẻ, chốc, giang mai, lậu</li><li><span>📘</span>Giáo trình biên soạn lại dễ hiểu, 77 hình minh hoạ, mẹo nhớ, liên hệ Răng Hàm Mặt; tải PDF từng bài hoặc trọn bộ 91 trang</li><li><span>🖼️</span>Slide bài giảng cho cả 11 bài, 66 câu trắc nghiệm chạm xem giải thích; tải PowerPoint và bản in 4 slide/trang</li><li><span>🪶</span>App gọn nhẹ hơn: bỏ Mô Phỏng Nha Khoa, Sơ đồ tư duy và Video bài giảng</li><li><span>🔒</span>Flashcard tạm khoá để làm lại</li></ul>
+    </section>
   </section>
 
   <footer><b>DREAMER GAMES</b><br>Biến giấc mơ thành hiện thực · Từ 11/2026 · Sản phẩm phi lợi nhuận</footer>
