@@ -148,6 +148,89 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .updates details { border-top: 1px solid color-mix(in srgb, var(--star) 14%, transparent); padding-top: 12px }
 .updates summary { cursor: pointer; font-weight: 600; color: var(--bg); font-size: 15px }
 .updates details .ver { margin: 14px 0 8px }
+
+/* ===== Chuyển cảnh & hiệu ứng hiện đại ===== */
+/* Cực quang mờ phía sau phần mở đầu */
+.aurora { position: fixed; inset: -20% -10% auto; height: 80vh; z-index: 0; pointer-events: none; filter: blur(60px); opacity: .55 }
+.aurora i { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: drift 18s ease-in-out infinite alternate }
+.aurora i:nth-child(1) { width: 45vw; height: 45vw; left: 5%; top: 10%; background: color-mix(in srgb, var(--glow) 55%, transparent) }
+.aurora i:nth-child(2) { width: 40vw; height: 40vw; right: 5%; top: 0; background: color-mix(in srgb, #7aa8ff 45%, transparent); animation-duration: 22s; animation-delay: -6s }
+.aurora i:nth-child(3) { width: 35vw; height: 35vw; left: 35%; top: 30%; background: color-mix(in srgb, #7fe0c8 35%, transparent); animation-duration: 26s; animation-delay: -12s }
+@keyframes drift { to { transform: translate(8vw, 6vh) scale(1.15) } }
+
+/* Thanh tab: viên sáng trượt theo tab đang chọn */
+.tabs { isolation: isolate }
+.tabs .pill { position: absolute; z-index: -1; top: 10px; height: 36px; left: 0; width: 0; border-radius: 999px; background: var(--star);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--glow) 55%, transparent); transition: left .45s cubic-bezier(.3,1.4,.4,1), width .45s cubic-bezier(.3,1.4,.4,1); opacity: 0 }
+.tabs .pill.on { opacity: 1 }
+.tabs a.t { position: relative; transition: color .3s }
+.tabs a.t[aria-current="page"] { background: transparent }
+.tabs a.t { height: 36px }
+
+/* Chuyển trang bằng View Transitions: trang trượt + mờ, ảnh và thẻ game "bay" sang trang mới */
+.view { view-transition-name: page }
+.prod.hoa, #v-tiem-hoa .game { view-transition-name: card-hoa }
+.prod.farm, #v-nong-trai .game { view-transition-name: card-farm }
+.prod.rhm, #v-on-luyen .game { view-transition-name: card-rhm }
+.prod.hoa > img, #v-tiem-hoa .shots img:first-child { view-transition-name: shot-hoa }
+.prod.farm > img, #v-nong-trai .shots img:first-child { view-transition-name: shot-farm }
+.prod.rhm > img, #v-on-luyen .shots img:first-child { view-transition-name: shot-rhm }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2,.8,.2,1) }
+::view-transition-old(page) { animation: .35s ease-in both vt-out }
+::view-transition-new(page) { animation: .55s .1s cubic-bezier(.2,.8,.2,1) both vt-in }
+:root[data-dir="back"]::view-transition-old(page) { animation-name: vt-out-back }
+:root[data-dir="back"]::view-transition-new(page) { animation-name: vt-in-back }
+@keyframes vt-out { to { opacity: 0; transform: translateX(-60px) scale(.97); filter: blur(6px) } }
+@keyframes vt-in { from { opacity: 0; transform: translateX(80px) scale(.98); filter: blur(6px) } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateX(60px) scale(.97); filter: blur(6px) } }
+@keyframes vt-in-back { from { opacity: 0; transform: translateX(-80px) scale(.98); filter: blur(6px) } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none }
+
+/* Vào tab game: các dòng tính năng hiện lần lượt */
+.game-view .info > *, .game-view .updates { animation: up .6s cubic-bezier(.2,.8,.2,1) both }
+.game-view .info > :nth-child(2) { animation-delay: .08s } .game-view .info > :nth-child(3) { animation-delay: .16s }
+.game-view .info > :nth-child(4) { animation-delay: .24s } .game-view .info > :nth-child(5) { animation-delay: .32s }
+.game-view .updates { animation-delay: .3s }
+@keyframes up { from { opacity: 0; transform: translateY(18px) } }
+
+/* Hiện dần khi cuộn tới (trình duyệt hỗ trợ scroll-driven animation) */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 45% }
+  @keyframes rv { from { opacity: 0; transform: translateY(50px) scale(.96) } }
+  .hero .brand, .hero .slogan { animation-timeline: scroll(); }
+  .hero { animation: heroOut linear both; animation-timeline: scroll(); animation-range: 0 70vh }
+  @keyframes heroOut { to { opacity: .1; transform: translateY(-60px) scale(.92); filter: blur(4px) } }
+}
+.hero .brand .d span, .hero .brand .g { animation-timeline: auto }
+
+/* Thẻ nghiêng 3D theo chuột + vệt sáng */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); transition: transform .25s ease-out; position: relative }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--gl, 0); transition: opacity .3s;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, #fff 35%, transparent), transparent 45%) }
+.prod:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) }
+.prod { transition: transform .25s ease-out, box-shadow .3s }
+.prod:hover { box-shadow: 0 24px 50px -18px color-mix(in srgb, var(--deep) 80%, transparent) }
+.prod > img { transition: transform .6s cubic-bezier(.2,.8,.2,1) }
+.prod:hover > img { transform: scale(1.06) }
+.prod { isolation: isolate } .prod > img { position: relative; z-index: -1 }
+
+/* Nút: vệt sáng lướt qua */
+.btn { position: relative; overflow: hidden; transition: transform .2s, filter .2s }
+.btn:hover { transform: translateY(-2px) }
+.btn.main::before { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 45%, transparent), transparent); animation: shine 3.2s ease-in-out infinite }
+@keyframes shine { 0%, 60% { left: -60% } 100% { left: 130% } }
+
+/* Vòng sáng đi theo con trỏ */
+#glow { position: fixed; z-index: 0; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 18%, transparent), transparent); transform: translate(var(--gx, -999px), var(--gy, -999px)); transition: transform .15s linear }
+@media (pointer: coarse) { #glow { display: none } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .btn.main::before, .game-view .info > *, .game-view .updates, .reveal, .hero { animation: none !important }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+  .tabs .pill { transition: none }
+}
 @media (max-width: 760px) {
   .game { grid-template-columns: 1fr }
   .game:nth-child(even) .shots { order: 0 }
@@ -161,8 +244,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="glow" aria-hidden="true"></div>
 <div class="wrap">
   <nav class="tabs" aria-label="Các trang">
+    <span class="pill" aria-hidden="true"></span>
     <a class="logo" href="#trang-chinh">DREAMER <i>GAMES</i></a>
     <a class="t home" href="#trang-chinh" data-v="trang-chinh">Trang chính</a>
     <a class="t" href="#tiem-hoa" data-v="tiem-hoa"><img src="img/icon-hoa.webp" alt="">Tiệm Hoa Giấc Mơ</a>
@@ -182,26 +268,26 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="about">
       <div class="since">THÀNH LẬP THÁNG 11 · 2026</div>
       <p>Dreamer Games được lập từ tháng 11 năm 2026. Chúng tôi dùng những ý tưởng của bản thân và biến chúng thành các sản phẩm mà ai cũng có thể chơi và dùng.</p>
-      <div class="warn" role="note">
+      <div class="warn reveal" role="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>
         <div><b>Lưu ý</b><p>Các sản phẩm của chúng tôi đều <strong>phi lợi nhuận</strong>. Nếu có cá nhân hoặc tổ chức nào kêu gọi đóng tiền, nạp tiền hay đầu tư để kiếm lợi nhuận nhân danh Dreamer Games, đó đều là <strong>lừa đảo</strong>.</p></div>
       </div>
     </div>
 
-    <h2 class="sec-title">Các sản phẩm đang phát hành</h2>
+    <h2 class="sec-title reveal">Các sản phẩm đang phát hành</h2>
     <div class="prods">
-      <a class="prod hoa" href="#tiem-hoa"><img src="img/hoa-farm.webp" alt="" loading="lazy"><div class="pb">
+      <a class="reveal tilt prod hoa" href="#tiem-hoa"><img src="img/hoa-farm.webp" alt="" loading="lazy"><div class="pb">
         <div class="ph"><img src="img/icon-hoa.webp" alt=""><h3>Tiệm Hoa Giấc Mơ</h3></div>
         <p>Game 3D chibi trồng hoa, gói bó hoa và mở tiệm trên quần đảo Đảo Mây.</p><span class="more">Xem giới thiệu →</span></div></a>
-      <a class="prod farm" href="#nong-trai"><img src="img/farm.webp" alt="" loading="lazy"><div class="pb">
+      <a class="reveal tilt prod farm" href="#nong-trai"><img src="img/farm.webp" alt="" loading="lazy"><div class="pb">
         <div class="ph"><img src="img/icon-farm.webp" alt=""><h3>Nông Trại &amp; Quán Nhỏ</h3></div>
         <p>Sáng làm nông, tối mở quán ăn quê. Bưng món nhanh để nhận tip.</p><span class="more">Xem giới thiệu →</span></div></a>
-      <a class="prod rhm" href="#on-luyen"><img src="img/rhm-home.webp" alt="" loading="lazy"><div class="pb">
+      <a class="reveal tilt prod rhm" href="#on-luyen"><img src="img/rhm-home.webp" alt="" loading="lazy"><div class="pb">
         <div class="ph"><img src="img/icon-rhm.webp" alt=""><h3>Ôn Luyện Nha Khoa</h3></div>
         <p>Ôn thi Răng Hàm Mặt như trực phòng khám: 5.500 câu hỏi, Phòng Thi, lý thuyết, slide.</p><span class="more">Xem giới thiệu →</span></div></a>
     </div>
 
-    <section class="why" aria-label="Điểm chung">
+    <section class="why reveal" aria-label="Điểm chung">
       <div><b>Miễn phí</b><span>Không quảng cáo, không bắt nạp tiền để chơi.</span></div>
       <div><b>Chơi mọi nơi</b><span>Điện thoại, máy tính, cài lên màn hình chính như app.</span></div>
       <div><b>Thuần Việt</b><span>Chữ, món ăn, lễ hội và bài học đều gần gũi với người Việt.</span></div>
@@ -310,7 +396,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 (() => {
   const c = document.getElementById('sky'), x = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w, h, stars = [];
+  let w, h, stars = [], shoot = null;
   const size = () => {
     const r = devicePixelRatio || 1; w = innerWidth; h = innerHeight;
     c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0);
@@ -320,19 +406,47 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const g = x.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, '#17143a'); g.addColorStop(1, '#2a1f55');
     x.fillStyle = g; x.fillRect(0, 0, w, h);
-    for (const s of stars) { s.p += s.s; x.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p)); x.fillStyle = '#fff6e4'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.28); x.fill(); }
+    const sy = scrollY;
+    for (const s of stars) { s.p += s.s; const y = ((s.y - sy * s.r * .15) % h + h) % h; x.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p)); x.fillStyle = '#fff6e4'; x.beginPath(); x.arc(s.x, y, s.r, 0, 6.28); x.fill(); }
+    if (!shoot && Math.random() < .004) shoot = { x: Math.random() * w * .8, y: Math.random() * h * .4, t: 0 };
+    if (shoot) { shoot.t += 1; const k = shoot.t / 45, len = 120; const sx = shoot.x + shoot.t * 9, s2 = shoot.y + shoot.t * 4;
+      const gr = x.createLinearGradient(sx, s2, sx - len, s2 - len * .44); gr.addColorStop(0, 'rgba(255,246,228,' + (1 - k) + ')'); gr.addColorStop(1, 'rgba(255,156,199,0)');
+      x.strokeStyle = gr; x.lineWidth = 2; x.beginPath(); x.moveTo(sx, s2); x.lineTo(sx - len, s2 - len * .44); x.stroke(); if (k >= 1) shoot = null; }
     x.globalAlpha = 1;
     if (!still) requestAnimationFrame(draw);
   };
   addEventListener('resize', size); size(); draw();
   const views = ['trang-chinh', 'tiem-hoa', 'nong-trai', 'on-luyen'];
-  const route = () => {
-    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'trang-chinh';
+  const pill = document.querySelector('.tabs .pill');
+  const movePill = () => { const a = document.querySelector('.tabs a.t[aria-current]'); if (!a) return; pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px'; pill.classList.add('on'); };
+  let cur = null;
+  const apply = v => {
     views.forEach(k => document.getElementById('v-' + k).hidden = k !== v);
     document.querySelectorAll('.tabs a.t').forEach(a => { if (a.dataset.v === v) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); } else a.removeAttribute('aria-current'); });
-    scrollTo(0, 0);
+    scrollTo({ top: 0, behavior: 'instant' }); movePill();
   };
-  addEventListener('hashchange', route); route();
+  const route = () => {
+    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'trang-chinh';
+    if (v === cur) return;
+    const first = cur === null;
+    document.documentElement.dataset.dir = !first && views.indexOf(v) < views.indexOf(cur) ? 'back' : 'fwd';
+    cur = v;
+    if (first || still || !document.startViewTransition) return apply(v);
+    document.startViewTransition(() => apply(v));
+  };
+  addEventListener('hashchange', route); addEventListener('resize', movePill); route();
+  if (document.fonts) document.fonts.ready.then(movePill);
+  // Thẻ nghiêng 3D theo chuột
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.tilt').forEach(el => {
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--ry', ((px - .5) * 10).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((.5 - py) * 8).toFixed(2) + 'deg');
+        el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%'); el.style.setProperty('--gl', 1); });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); el.style.setProperty('--gl', 0); });
+    });
+    const g = document.getElementById('glow');
+    addEventListener('pointermove', e => { g.style.setProperty('--gx', e.clientX + 'px'); g.style.setProperty('--gy', e.clientY + 'px'); });
+  }
   document.querySelectorAll('.brand .d span').forEach((el, i) => el.style.animationDelay = (i * 0.09) + 's');
 })();
 </script>
