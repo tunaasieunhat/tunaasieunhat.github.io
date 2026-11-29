@@ -231,6 +231,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
   .tabs .pill { transition: none }
 }
+
+.updates .src { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center }
+.updates .src a { color: var(--bg) }
+.updates .live { display: inline-flex; align-items: center; gap: 6px }
+.updates .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6be3a4; box-shadow: 0 0 0 0 #6be3a4; animation: ping 2s infinite }
+.updates .live.off::before { background: var(--muted); animation: none }
+@keyframes ping { 70% { box-shadow: 0 0 0 7px transparent } 100% { box-shadow: 0 0 0 0 transparent } }
+.updates li ul { grid-column: 2; margin-top: 6px; gap: 4px }
+.updates li ul li { grid-template-columns: 1.2em 1fr; font-size: 14.5px; color: var(--muted) }
+.updates .new { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--night); background: #6be3a4; padding: 2px 8px; border-radius: 999px }
 @media (max-width: 760px) {
   .game { grid-template-columns: 1fr }
   .game:nth-child(even) .shots { order: 0 }
@@ -302,7 +312,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <img src="img/hoa-story.webp" alt="Đoạn mở đầu cốt truyện: ngày bạn đặt chân lên Đảo Mây" loading="lazy">
       </div>
       <div class="info">
-        <div class="head"><img src="img/icon-hoa.webp" alt=""><div><h2>Tiệm Hoa Giấc Mơ</h2><div class="meta">GAME 3D CHIBI · BẢN 0.27.3 · WEB + ANDROID</div></div></div>
+        <div class="head"><img src="img/icon-hoa.webp" alt=""><div><h2>Tiệm Hoa Giấc Mơ</h2><div class="meta">GAME 3D CHIBI · <span data-ver="hoa">BẢN 0.28.0</span> · WEB + ANDROID</div></div></div>
         <p>Đặt chân lên Đảo Mây với một lá thư không ký tên và chiếc chìa khoá cũ. Trồng hoa theo mùa, gói bó hoa cho khách, kết thân với dân làng và mở dần cả một quần đảo.</p>
         <ul class="feat">
           <li><span>🌷</span>Hàng chục loài hoa, 4 mùa, lễ hội Tết, 14/2, 8/3, 20/10</li>
@@ -316,19 +326,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div>
       </div>
     </article>
-    <section class="updates" aria-label="Cập nhật phiên bản hiện tại">
-      <h3>Có gì trong phiên bản hiện tại</h3>
-      <div class="ver"><b>BẢN 0.27.3</b>phát hành 17/11/2026 · thuộc đợt cập nhật lớn “Lễ Hội Đảo Mây”</div>
-      <ul><li><span>🎨</span>Biểu tượng mới: cô chủ tiệm đội mũ rơm cầm hoa trước Tiệm Hoa Giấc Mơ</li><li><span>🌸</span>Màn hình chờ lúc mở app đổi theo icon mới</li></ul>
-      <details><summary>Xem cả đợt 0.27 (0.27.0 → 0.27.2)</summary>
-        <div class="ver"><b>0.27.2</b>17/11/2026</div>
-        <ul><li><span>👩‍💼</span>Nhân viên bán hàng ra quầy phục vụ ngay khi có khách, không đứng yên nữa</li><li><span>💐</span>Nhân viên mọi tay nghề đều gói được bó hoa</li><li><span>💬</span>Nhân viên có bong bóng báo đang bán, kho hết hoa, hay khách quen muốn gặp chủ tiệm</li><li><span>🛍️</span>Khách được báo trước mà kho đã đổi thì phần lớn đổi ý theo hoa đang có</li></ul>
-        <div class="ver"><b>0.27.1</b>15/11/2026</div>
-        <ul><li><span>🎵</span>Nhạc nền riêng cho Làng Hoa, Cồn Lặng, Đảo Ngàn Hương</li><li><span>🌙</span>Đảo chính có nhạc đêm từ 19:00 tới 5:00, chuyển nhạc êm khi kéo bản đồ sang vùng khác</li></ul>
-        <div class="ver"><b>0.27.0</b>12/11/2026 · Lễ Hội Đảo Mây</div>
-        <ul><li><span>🎡</span>Khu Vui Chơi: đu quay Mây, ngựa gỗ xoay, tàu lượn Ong Vàng, nhà gương, kèm truyện ngắn “Người dựng đu quay”</li><li><span>🎯</span>5 quầy trò chơi đổi Xu Vui lấy quà: ném vòng, bắn bóng nước, câu vịt, đập chuột chũi, cắm hoa nhanh</li><li><span>🍡</span>Quầy ăn vặt làm từ hoa; tối Thứ Bảy là Lễ hội, khách đông gấp đôi</li><li><span>🎀</span>Tủ đồ 50 món: tóc, mũ, áo dài, yếm, hoodie, giày, túi, kính</li><li><span>🐾</span>10 loài thú cưng ấp từ trứng, đi theo bạn, biết đào hạt, đuổi sâu, mang thư</li><li><span>📖</span>Sổ thưởng mùa miễn phí 30 bậc và điểm danh mỗi ngày</li></ul>
-      </details>
-    </section>
+    <section class="updates" data-game="hoa" data-repo="Tiemhoagiacmo" aria-label="Cập nhật phiên bản hiện tại" aria-live="polite"></section>
   </section>
 
   <section class="view game-view" id="v-nong-trai" hidden>
@@ -352,11 +350,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <p class="note">Chơi ngang màn hình. Cài lên màn hình chính để chơi không cần mạng.</p>
       </div>
     </article>
-    <section class="updates farm" aria-label="Cập nhật phiên bản hiện tại">
-      <h3>Có gì trong phiên bản hiện tại</h3>
-      <div class="ver"><b>BẢN ĐẦU TIÊN</b>phát hành 26/11/2026</div>
-      <ul><li><span>📱</span>Chạy mượt hơn trên điện thoại: tự chọn đồ hoạ Nhẹ/Đẹp theo máy, cài lên màn hình chính, chơi offline</li><li><span>🥤</span>Quầy nước, đơn đặt trước, đầu bếp tự nấu, sửa quán từ lá lên gỗ rồi gạch, 2 bàn ngoài sân</li><li><span>🐖</span>Lô ruộng thứ 2, cây mới đậu, bí, ớt, mía; vườn xoài, chuối; nuôi vịt, heo, bò sữa</li><li><span>🏘️</span>Đảo rộng hơn với làng ven sông: tạp hoá ông Bảy, cô Ba lái đò, thằng Tí</li><li><span>📜</span>Cốt truyện “Quán của bà Út” 10 chương, 3 nhiệm vụ mỗi ngày, Tết và Trung thu, chợ phiên</li><li><span>👕</span>Đặt tên quán, chọn trang phục, chó mèo theo chân, tự đặt đồ trang trí vườn</li></ul>
-    </section>
+    <section class="updates farm" data-game="farm" data-repo="Cuocsongnongdan" aria-label="Cập nhật phiên bản hiện tại" aria-live="polite"></section>
   </section>
 
   <section class="view game-view" id="v-on-luyen" hidden>
@@ -367,13 +361,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <img src="img/rhm-hero.webp" alt="Màn chào Ôn Luyện Nha Khoa bản 2.7.0" loading="lazy">
       </div>
       <div class="info">
-        <div class="head"><img src="img/icon-rhm.webp" alt=""><div><h2>Ôn Luyện Nha Khoa</h2><div class="meta">ÔN THI RĂNG HÀM MẶT · BẢN 2.7.0 · CHẠY OFFLINE</div></div></div>
+        <div class="head"><img src="img/icon-rhm.webp" alt=""><div><h2>Ôn Luyện Nha Khoa</h2><div class="meta">ÔN THI RĂNG HÀM MẶT · <span data-ver="rhm">BẢN 2.8.0</span> · CHẠY OFFLINE</div></div></div>
         <p>Ôn thi như đang trực phòng khám: làm trắc nghiệm theo bài và mức độ, vào Phòng Thi có giờ, đọc lý thuyết có hình và xem slide ngay trên điện thoại.</p>
         <ul class="feat">
           <li><span>🦷</span>5.500 câu hỏi: Vật liệu nha khoa, Anh văn chuyên ngành 2, Nhi khoa, Mắt, Tai Mũi Họng</li>
           <li><span>⏱️</span>Phòng Thi: đề 30–120 câu, chấm thang 10, xem lại câu sai</li>
           <li><span>📚</span>Lý thuyết tải PDF, giáo trình trọn bộ, slide bài giảng</li>
-          <li><span>🆕</span>Bản 2.7.0: thêm môn Da Liễu, 11 bài có hình và 11 bộ slide</li>
+          <li><span>🆕</span>Môn học mới được thêm liên tục, xem mục cập nhật bên dưới</li>
         </ul>
         <div class="cta">
           <a class="btn main" href="https://github.com/tunaasieunhat/on-luyen-nha-khoa/releases/latest/download/OnLuyenNhaKhoa.apk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Tải APK Android</a>
@@ -382,11 +376,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <p class="note">Bản web dùng được cho iPhone và máy tính, mở một lần là dùng offline.</p>
       </div>
     </article>
-    <section class="updates rhm" aria-label="Cập nhật phiên bản hiện tại">
-      <h3>Có gì trong phiên bản hiện tại</h3>
-      <div class="ver"><b>BẢN 2.7.0</b>phát hành 27/11/2026</div>
-      <ul><li><span>🩺</span>Môn mới Da Liễu, 11 bài: cấu trúc da, sang thương cơ bản, vảy nến, viêm da cơ địa, đỏ da toàn thân, mụn trứng cá, vi nấm cạn, ghẻ, chốc, giang mai, lậu</li><li><span>📘</span>Giáo trình biên soạn lại dễ hiểu, 77 hình minh hoạ, mẹo nhớ, liên hệ Răng Hàm Mặt; tải PDF từng bài hoặc trọn bộ 91 trang</li><li><span>🖼️</span>Slide bài giảng cho cả 11 bài, 66 câu trắc nghiệm chạm xem giải thích; tải PowerPoint và bản in 4 slide/trang</li><li><span>🪶</span>App gọn nhẹ hơn: bỏ Mô Phỏng Nha Khoa, Sơ đồ tư duy và Video bài giảng</li><li><span>🔒</span>Flashcard tạm khoá để làm lại</li></ul>
-    </section>
+    <section class="updates rhm" data-game="rhm" data-repo="on-luyen-nha-khoa" aria-label="Cập nhật phiên bản hiện tại" aria-live="polite"></section>
   </section>
 
   <footer><b>DREAMER GAMES</b><br>Biến giấc mơ thành hiện thực · Từ 11/2026 · Sản phẩm phi lợi nhuận</footer>
@@ -448,6 +438,57 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     addEventListener('pointermove', e => { g.style.setProperty('--gx', e.clientX + 'px'); g.style.setProperty('--gy', e.clientY + 'px'); });
   }
   document.querySelectorAll('.brand .d span').forEach((el, i) => el.style.animationDelay = (i * 0.09) + 's');
+})();
+</script>
+<script type="application/json" id="snap">{"hoa": {"name": "Tiệm Hoa Giấc Mơ 0.28.0 (bản 42)", "published_at": "2026-11-28T11:47:43Z", "html_url": "https://github.com/tunaasieunhat/Tiemhoagiacmo/releases/tag/apk-0.28.0-42", "body": "Tiệm Hoa Giấc Mơ – phiên bản 0.28.0.\n\n- 🎬 Video giới thiệu bản mới hiện 1 lần khi vào game (bấm ✕ để đóng) — xem lại trong ⚙️ Cài đặt\n- 👪 Đời sống làng (nút 👪): dân làng có cuộc sống riêng — quen nhau, thân nhau, yêu nhau, cưới nhau, có em bé… hoặc giận nhau. Mỗi ngày có tin làng mới\n- 💐 Làm mai & hòa giải: tặng hoa \"thay lời\" cho cặp đang thích nhau, hoặc mang hoa tới làm lành cho cặp đang giận — chọn đúng ý nghĩa hoa thì thành, chọn sai (ghen tuông, chia ly…) thì hỏng chuyện\n- ⚖️ Quyết định làng: 3 chuyện khó (bãi đất sau trường, hàng hoa giấy trước quán, lời mời của xưởng mộc thành phố). Chọn rồi không đổi được — được cái này mất cái kia, dân làng nhớ và nhắc lại khi gặp bạn\n- 🎓 Học trò: nhận Bé Su, Nhum hoặc Sen làm học trò, mỗi ngày dạy 1 buổi (Trồng hoa / Cắm hoa / Buôn bán) theo cách dịu dàng hay nghiêm khắc. Ra nghề, trò mở tiệm: thân với bạn thì thành ĐỐI TÁC (gửi quà mỗi ngày), không thân thì thành ĐỐI THỦ (giành khách — thắng 3 cuộc thi cắm hoa để làm lành)\n- 💌 Khách tâm sự: 4 người kể chuyện riêng (xin lỗi mẹ, tỏ tình, tiễn bạn, mở tiệm bánh). Chọn hoa theo Ý NGHĨA — câu chuyện rẽ nhánh theo bó hoa bạn gói, vài ngày sau khách quay lại kể tiếp, cuối cùng gửi thư báo kết cục. Mỗi truyện nhiều kết, kể lại được để tìm kết khác\n- 🏷️ Phong cách tiệm: hoa cưới · tình yêu · tri ân · tiễn biệt · sang trọng. Bán kiểu hoa nào thì tiệm nổi tiếng kiểu đó (giá & tiền bo cao hơn, khách hỏi kiểu đó nhiều hơn) — chuyên sâu 1 hướng thì hướng khác phai dần (🗓️ › Phong cách)\n- 🧬 Dòng giống có gen: hái hoa 3★ có thể \"giữ giống\" thành dòng mới với 4 gen Bông to · Sai hoa · Khỏe · Lớn nhanh; lai 2 dòng ở 🌿 Vườn ươm, đôi khi đột biến\n- 🧪 Đất có độ chua (pH): mỗi lô khác nhau, mỗi loài hoa thích một khoảng pH. Rải vôi bột / than bùn để chỉnh, phân cá để bồi màu đất\n- 🌳 Cây lâu năm: Hồng leo, Hoa giấy, Hoa mai, Hoa đào — hái không mất cây, càng nhiều tuổi càng sai hoa, nghỉ mùa không chết khát. Thêm nút 🪓 Nhổ cây\n- 🐝 Côn trùng có ích: Nhà ong (hoa đẹp hơn, rơi thêm hạt) & Nhà chim (ít sâu) mua ở Chợ › Tự động; trồng xen ≥ 3 loài trong 1 lô cũng ít sâu hơn\n- 📈 Giá chợ dao động: mỗi loài lên xuống theo ngày, đúng mùa rẻ – trái mùa đắt, có biểu đồ 7 ngày & dự báo (nút 📈)\n- 📰 Tin đồn: báo trước 2–3 ngày đám cưới, hội chợ, thuyền hàng, bão… làm giá loài hoa nào đó vọt lên hoặc rớt\n- 🏝️ Chuỗi cung ứng: Làng Hoa, Mũi Én, Cồn Lặng, Ngàn Hương, Khu Vui Chơi cần hàng mỗi 3 ngày. Giao đều thì đảo phát triển (5 cấp) và cho ưu đãi: đông khách, cá giá cao, hàng hương, ăn vặt, hoa mặn được giá hơn\n- 🐟 40 loài cá được vẽ riêng từng con (vảy, vây, sọc, đốm, râu…): cá koi ba màu, cá kiếm có mỏ, cua hoàng đế đầy gai, sứa phát sáng, cá ngựa, rồng biển… — hiện trong Sổ cá, quầy cá và lúc câu được\n- 🔍 Sổ cá: loài chưa câu hiện bóng mờ thay cho dấu ❔\n- 🌱 Hạt giống thành gói hạt in hình bông hoa đúng màu (thanh chọn hạt, Chợ)\n- 🪱 Vật phẩm vẽ mới: mồi giun / tôm / cua / hoa / đêm, bao phân bón, rương báu, ngọc trai, ủng cũ, chai thư…\n- 🌷 Cây trồng chi tiết hơn: ụ đất quanh gốc, hạt mới gieo có cọc cắm bảng màu, mầm có lá mầm, nụ có đài ôm, thân có đốt\n- 🌳 Cây & rừng chi tiết hơn: tán nhiều chùm có bóng sẫm phía dưới, thông nhiều tầng răng cưa, gốc có rễ loe, cây có quả nhỏ\n- 🌾 Gấp đôi số lô đất mua ở Chợ: thêm 4 lô ở \"Ruộng Ven Rừng\" (bìa rừng đông nam, có đường đá nối về nông trại)\n- 🧵 Bà Tư nhờ việc mới: \"May đồ cùng bà\" — giữ ngón tay lên cây kim rồi kéo theo đường chỉ chấm (khăn tay, váy, thêu trái tim, bông hoa...), thay cho game Xỏ kim\n- 🧑‍🌾 Nhân vật chi tiết hơn: tai, lông mày, mắt long lanh, miệng cười, tóc mái nhiều lọn, giày có đế, cổ áo, thắt lưng, cổ tay áo\n- 🎀 Phụ kiện 3D chi tiết: mũ rơm có vân đan + hoa, mũ lưỡi trai có đường may, mũ len sọc + quả bông xù, vương miện đính đá, kính có tròng + gọng, ba lô có quai & nắp, giỏ hoa có quai xách\n- 🪑 Đồ trang trí chi tiết hơn: ghế có gối & tay vịn, hòm thư có lá thư, nhà chim có chú chim, bàn trà có ấm, tách & bánh quy, cối xay có cửa sổ & ban công, đài phun có lá súng & cá vàng...\n- ⛰️ Địa hình mới: Thác Mây đổ xuống hồ trong rừng tây nam, cột đá & vòm đá ngoài khơi Mũi Én, cụm đá bazan ở Cồn Lặng, mỏm đá gần Công Viên\n- ⚡ Mượt hơn: luôn nhắm 60 khung hình/giây (tự hạ/nâng độ nét theo sức máy), chỉ vẽ phần đang nhìn thấy, mức đồ họa mới \"Thấp\" vẫn chạy 60 khung\n- 👆 Chạm nhạy hơn: chạm nhanh hơi lệch tay vẫn tính là chạm, kéo bản đồ bám sát ngón tay và trôi nhẹ khi vuốt; nhân vật đi nhanh hơn, làm việc nhanh hơn\n- 🎣 Câu cá làm lại hoàn toàn: khung cảnh vẽ động có trời, mây, mặt nước gợn sóng, cá bơi dưới nước, nhân vật mặc đúng đồ của bạn đứng trên cầu tàu\n- 🌅 Cảnh đổi theo giờ & thời tiết: sáng, hoàng hôn, đêm sao + trăng (rằm thì trăng tròn), mưa, tuyết, sương; nước ngọt / biển / nước lợ có màu riêng, ao có lá sen, rặng đá có đá ngầm\n- 🎯 Quăng cần thấy phao bay theo đường cong; cá bơi lại gần mồi, nhử phao, cắn câu thì nước bắn tung + rung máy\n- 💪 Kéo cá: đồng hồ lực căng hình vòng cung, cần câu cong theo sức kéo, dây đỏ khi sắp đứt, cá vùng vẫy dưới nước và vào bờ dần; câu được thì cá nhảy khỏi mặt nước\n- ⚡ Nút “Câu tiếp” ngay trên thẻ kết quả (giữ mồi đang chọn)\n- 🌫️ Mũi Én: kéo bản đồ được rộng hơn ra biển để nhìn bao quát cả đảo, và kéo thẳng qua lại giữa Khu Mua Bán ↔ Mũi Én (không cần bấm ⛵)\n\nCài: tải file **TiemHoaGiacMo.apk** bên dưới, mở file trên điện thoại và bấm Cài đặt / Cập nhật\n(lần đầu cần cho phép \"Cài ứng dụng không rõ nguồn gốc\").\n"}, "farm": {"name": "Nông Trại & Quán Nhỏ – bản đầu tiên", "published_at": "2026-11-26T00:00:00Z", "html_url": "https://github.com/tunaasieunhat/Cuocsongnongdan", "body": "- 📱 Chạy mượt hơn trên điện thoại: tự chọn đồ hoạ Nhẹ/Đẹp theo máy, cài lên màn hình chính, chơi offline\n- 🥤 Quầy nước, đơn đặt trước, đầu bếp tự nấu, sửa quán từ lá lên gỗ rồi gạch, 2 bàn ngoài sân\n- 🐖 Lô ruộng thứ 2, cây mới đậu, bí, ớt, mía; vườn xoài, chuối; nuôi vịt, heo, bò sữa\n- 🏘️ Đảo rộng hơn với làng ven sông: tạp hoá ông Bảy, cô Ba lái đò, thằng Tí\n- 📜 Cốt truyện “Quán của bà Út” 10 chương, 3 nhiệm vụ mỗi ngày, Tết và Trung thu, chợ phiên\n- 👕 Đặt tên quán, chọn trang phục, chó mèo theo chân, tự đặt đồ trang trí vườn\n"}, "rhm": {"name": "Ôn Luyện Nha Khoa 2.8.0 (bản 29)", "published_at": "2026-11-29T08:40:19Z", "html_url": "https://github.com/tunaasieunhat/on-luyen-nha-khoa/releases/tag/apk-29", "body": "Ôn Luyện Nha Khoa – Version 2.8.0.\n\n- Môn Anh văn chuyên ngành 3 mới (Research in Dentistry):\n  - 173 từ vựng nghiên cứu và chuyên khoa trong 10 bài, kèm bài Bắt đầu từ đây: loa đọc, mẹo nhớ, ví dụ lấy từ bài báo của lớp, định nghĩa dịch từng cụm.\n  - Cấu trúc bài báo IMRaD, các loại bài báo, đoạn trích luyện đọc hiểu, mục sửa lỗi hay gặp trong slide.\n  - 734 câu hỏi đủ 3 mức, Luyện từ 5 bậc cho từng bài; tải PDF từng bài, giáo trình trọn bộ và bảng từ tóm tắt.\n- Ôn Luyện OSCE có mặt ở menu chính, sắp ra mắt.\n- Flashcard vẫn tạm khóa để làm lại.\n\nCài: tải file OnLuyenNhaKhoa.apk bên dưới, mở file và bấm Cập nhật.\n"}}</script>
+<script>
+/* Tự cập nhật mục "Có gì trong phiên bản hiện tại": đọc bản phát hành mới nhất (GitHub Releases) của từng game.
+   Không đọc được (mất mạng, trang xem thử) thì dùng bản chụp sẵn ở trên. Lưu tạm 30 phút để không gọi GitHub quá nhiều. */
+(() => {
+  const SNAP = JSON.parse(document.getElementById('snap').textContent);
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const EMO = /^(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|\uFE0F)*)\s*/u;
+  const parse = body => {
+    const items = [];
+    for (const raw of body.split(/\r?\n/)) {
+      if (/^\s*Cài:/.test(raw)) break;
+      const m = raw.match(/^(\s*)[-*]\s+(.*)$/); if (!m) continue;
+      if (m[1].length >= 2 && items.length) items[items.length - 1].sub.push(m[2]);
+      else { const e = m[2].match(EMO); items.push({ icon: e ? e[1] : '✦', text: e ? m[2].slice(e[0].length) : m[2], sub: [] }); }
+    }
+    return items;
+  };
+  const li = it => `<li><span>${it.icon}</span><div>${md(it.text)}${it.sub.length ? '<ul>' + it.sub.map(t => `<li><span>·</span>${md(t)}</li>`).join('') + '</ul>' : ''}</div></li>`;
+  const verOf = r => ((r.name || '').match(/\d+\.\d+(?:\.\d+)?/) || [])[0];
+  const dateOf = r => new Date(r.published_at).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const render = (el, r, live) => {
+    const items = parse(r.body || ''), v = verOf(r), fresh = Date.now() - new Date(r.published_at) < 7 * 864e5;
+    const top = items.slice(0, 6), rest = items.slice(6);
+    el.innerHTML = `<h3>Có gì trong phiên bản hiện tại</h3>
+      <div class="ver"><b>${v ? 'BẢN ' + esc(v) : 'BẢN ĐẦU TIÊN'}</b>phát hành ${dateOf(r)}${fresh ? ' <span class="new">MỚI</span>' : ''}</div>
+      <ul>${top.map(li).join('')}</ul>
+      ${rest.length ? `<details><summary>Xem thêm ${rest.length} điểm mới</summary><ul style="margin-top:12px">${rest.map(li).join('')}</ul></details>` : ''}
+      <div class="src"><span class="live${live ? '' : ' off'}">${live ? 'Tự cập nhật theo bản phát hành mới nhất' : 'Thông tin đã lưu sẵn'}</span>${r.html_url ? `<a href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>` : ''}</div>`;
+    const tag = document.querySelector(`[data-ver="${el.dataset.game}"]`);
+    if (tag && v) tag.textContent = 'BẢN ' + v;
+  };
+  const cacheGet = k => { try { const c = JSON.parse(localStorage.getItem(k)); return c && Date.now() - c.t < 18e5 ? c.r : null; } catch (e) { return null; } };
+  const cacheSet = (k, r) => { try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), r })); } catch (e) {} };
+  document.querySelectorAll('.updates[data-repo]').forEach(async el => {
+    const g = el.dataset.game, key = 'dg:rel:' + g;
+    render(el, SNAP[g], false);
+    let r = cacheGet(key);
+    if (!r) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/tunaasieunhat/${el.dataset.repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error(res.status);
+        const j = await res.json(); r = { name: j.name || j.tag_name, published_at: j.published_at, html_url: j.html_url, body: j.body || '' };
+        cacheSet(key, r);
+      } catch (e) { return; }
+    }
+    if (new Date(r.published_at) >= new Date(SNAP[g].published_at)) render(el, r, true);
+  });
 })();
 </script>
 </body>
